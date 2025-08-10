@@ -1,0 +1,163 @@
+Develop a responsive web application where customers scan a QR code to access a digital menu, place orders for dine-in or take-out, and where restaurant staff can manage the menu, prices, availability, and orders through a separate admin panel.
+Functional Requirements
+1. Customer Ordering Flow
+
+    Customers scan a QR code placed on tables or counters.
+
+    QR code opens the restaurant’s digital menu page in the browser (no app install required).
+
+    Menu items are displayed with:
+
+        Item name
+
+        Item description
+
+        Price (in MVR)
+
+        Image (optional)
+
+        Availability status (In Stock / Out of Stock)
+
+    Customers can:
+
+        Add items to a cart
+
+        Specify quantity
+
+        Add special notes (e.g., “no onions”, “extra spicy”)
+
+        Choose Order Type:
+
+            Dine-In
+
+            Take-Out
+
+        Review cart before confirming.
+
+        Place order (no payment gateway required for now — just order submission).
+
+2. Admin Panel Features
+
+    Secure Login for restaurant staff.
+
+    Menu Management:
+
+        Add new food items:
+
+            Name
+
+            Description
+
+            Price (MVR currency format)
+
+            Image upload
+
+            Stock status (In Stock / Out of Stock)
+
+        Edit existing items:
+
+            Change name, description, price, stock status, image.
+
+        Remove items from the menu.
+
+    Order Management:
+
+        View incoming orders in real time.
+
+        See order details:
+
+            Order type (Dine-In / Take-Out)
+
+            Table number (if dine-in, optional input when scanning QR)
+
+            Items ordered + quantity
+
+            Customer notes
+
+            Time of order
+
+        Mark orders as:
+
+            Received
+
+            In Progress
+
+            Completed
+
+    Stock Management:
+
+        Quickly toggle items between In Stock / Out of Stock without editing the whole item.
+
+    Reports (Optional Feature):
+
+        View orders by date range.
+
+        Total sales per day.
+
+3. QR Code Integration
+
+    Each table or area has a unique QR code that links to:
+
+        Restaurant menu URL.
+
+        Optionally includes a table number in the URL (for dine-in).
+
+    Example URL:
+
+    https://restaurantname.com/menu?table=5
+
+4. Customer Menu Page Requirements
+
+    Search bar to find menu items quickly.
+
+    Category filters (e.g., Starters, Main Course, Desserts, Drinks).
+
+    Responsive design for mobile-first experience.
+
+    Live availability — menu automatically updates if an admin changes stock status.
+
+5. Order Handling
+
+    When a customer places an order:
+
+        Order is saved to the database.
+
+        Notification appears in Admin Panel in real time.
+
+    If table number is included in QR link, it is attached to the order automatically.
+
+    Orders have unique order IDs.
+
+6. Technology Stack
+
+    Frontend:
+
+        HTML, CSS, JavaScript (or React/Vue for dynamic UI)
+
+        Tailwind CSS or Bootstrap for styling
+
+    Backend:
+
+        Node.js + Express (or PHP Laravel alternative)
+
+    Database:
+
+        MySQL or MongoDB
+
+    QR Code Generation:
+
+        Admin can generate and download QR codes linking to menu/table URLs.
+
+    Real-time updates:
+
+        WebSockets or polling for new orders.
+
+7. Additional Features
+
+    Order confirmation page for customers.
+
+    Admin option to disable ordering (e.g., when kitchen is closed).
+
+    Admin dashboard with order stats.
+
+    Print order tickets for kitchen use (optional).
